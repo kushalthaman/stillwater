@@ -1,0 +1,45 @@
+# Byte-compiled / virtual env
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local tmp and cache
+_tmp/
+.cache/
+.DS_Store
+
+# Build & eggs
+dist/
+build/
+*.egg-info/
+
+# Tests (optional for public dist)
+tests/
+
+# Editors
+.vscode/
+.idea/
+# Large or local-only paths
+_tmp/
+.venv/
+**/*.arrow
+**/*.parquet
+**/*.so
+**/*.dylib
+**/*.jar
+
+.venv/
+_tmp/
+**/__pycache__/
+.mypy_cache/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+benchmarks/**/_outputs/**
+notebooks/**
+tests/

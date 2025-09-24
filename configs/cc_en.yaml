@@ -1,0 +1,38 @@
+run:
+  name: cc-2025-18.en
+  data_root: /hf3fs/stillwater
+filters:
+  languages: [en]
+  lid_min_score: 0.2
+  nsfw_max: 0.2
+  toxic_max: 0.2
+  gopher:
+    min_words: 50
+    max_words: 100000
+    mean_word_len: [3, 10]
+    ellipsis_line_pct_max: 0.3
+dedup:
+  exact_line: true
+  minhash:
+    n_hashes: 128
+    n_bands: 32
+    ngram: 5
+    jaccard_min: 0.8
+  embed_recheck:
+    enabled: false
+    sim_min: 0.92
+tokenize:
+  tokenizer: gpt2
+  add_eos: true
+pack:
+  strategy: dynamic
+  max_seq_len: 2048
+output:
+  format: parquet
+  shard_target_tokens: 50000000
+mixture:
+  weights:
+    default: 1.0
+platform:
+  num_executors: 4
+  bind_numa_node: false

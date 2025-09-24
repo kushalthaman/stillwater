@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stillwater"
+version = "0.1.0"
+description = "Stillwater: Distributed Data Curation Toolkit for LLMs on smallpond + 3FS"
+authors = [{ name = "Stillwater Authors" }]
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "smallpond>=0.2.0",
+  "pyyaml>=6.0",
+  "pydantic>=2.7.0",
+  "orjson>=3.10.0",
+  "charset-normalizer>=3.3.0",
+  "beautifulsoup4>=4.12.0",
+  "lxml>=4.9.0",
+  "tldextract>=3.5.0",
+  "langid>=1.1.6",
+  "regex>=2023.10.3",
+  "warcio>=1.7.4",
+  "datasketch>=1.5.7",
+  "networkx>=3.2.1",
+  "rapidfuzz>=3.7.0",
+  "transformers>=4.40.0",
+  "tokenizers>=0.19.0",
+  "prometheus-client>=0.20.0",
+  "duckdb>=1.0.0",
+  "pyarrow>=15.0.0",
+  "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+fasttext = ["fasttext-wheel>=0.9.2; platform_system != 'Windows'"]
+webdataset = ["webdataset>=0.2.86"]
+torch = ["torch>=2.2.0"]
+qa = ["pandas>=2.2.0", "matplotlib>=3.8.0"]
+
+[project.scripts]
+stillwater = "stillwater.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["stillwater*", "configs*", "examples*", "tests*"]
+exclude = ["docs*"]
